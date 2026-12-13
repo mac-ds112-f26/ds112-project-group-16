@@ -137,8 +137,6 @@ I kept the original dataset unchanged and created a separate dataset for the ana
 
 **2.How do ratings differ across brands and packaging styles? Do certain brands or packaging types tend to receive higher ratings?**
 
-**3.Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?**
-
 ```{r}
 country_summary <- ramen_rated |>
   group_by(country) |>
@@ -201,6 +199,50 @@ ggplot(
   theme_bw(base_size = 14) +
   theme_gray()
 ```
+
+```{r}
+# Select countries with at least 10 reviews
+country_counts <- ramen_rated |>
+  count(country) |>
+  filter(n >= 10)
+
+ramen_country <- ramen_rated |>
+  filter(country %in% country_counts$country)
+```
+
+```{r, fig.width=15, fig.height=12}
+# Rating Distribution by Country
+ggplot(
+  ramen_country,
+  aes(
+    x = stars,
+    y = reorder(country, stars, FUN = median)
+  )
+) +
+  geom_boxplot(
+    fill = "white",
+    color = "black",
+    width = 0.65,
+    linewidth = 0.8
+  ) +
+  labs(
+    title = "Instant Noodle Ratings Across Countries",
+    subtitle = "Countries with at least 10 rated reviews",
+    x = "Star Rating",
+    y = "Country"
+  ) +
+  theme_gray(base_size = 16) +
+  theme(
+    axis.text.x = element_text(size = 18),
+    axis.text.y = element_text(size = 17),
+    axis.title.x = element_text(size = 20),
+    axis.title.y = element_text(size = 20),
+    plot.title = element_text(size = 23),
+    plot.subtitle = element_text(size = 17)
+  )
+```
+
+
 
 # Rating Distribution_Reviers
 How are instant noodle ratings distributed across all reviews?
@@ -277,57 +319,9 @@ ggplot(brand_summary,
     breaks = 0:5
   ) +
   labs(
-    title = "Average Ratings by Brand",
     x = "Average Rating",
     y = "Brand",
     color = "Number of Reviews"
   ) +
   theme_gray(base_size = 13)
 ```
-
-## Research Question 3
-Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?
-
-```{r}
-ramen_spicy <- ramen_rated |>
-  mutate(
-    spice_type = if_else(
-      str_detect(str_to_lower(variety), "spicy"),
-      "Spicy",
-      "Non-spicy"
-    )
-  )
-```
-
-
-```{r}
-spicy_comparison <- ramen_spicy |>
-  group_by(country, spice_type) |>
-  summarise(
-    average_rating = mean(stars),
-    n = n(),
-    .groups = "drop"
-  ) |>
-  filter(n >= 5) |>
-  group_by(country) |>
-  filter(n_distinct(spice_type) == 2) |>
-  ungroup()
-```
-
-```{r}
-ggplot(spicy_comparison,
-       aes(x = spice_type,
-           y = average_rating,
-           group = country,
-           color = country)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 3) +
-  labs(
-    title = "Spicy vs. Non-spicy Ratings Across Countries",
-    x = "Noodle Type",
-    y = "Average Rating",
-    color = "Country"
-  ) +
-  theme_gray()
-```
-
