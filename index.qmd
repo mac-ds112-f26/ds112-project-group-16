@@ -612,6 +612,18 @@ high_ratings |>
   filter(style %in% c("Pack", "Cup"))
 ```
 
+## Presentation Video
+{{< video presentation/presentation.mp4 >}}
+
+## Presentation Slides
+
+<iframe src="presentation/presentation.pdf"
+        width="100%" height="600">
+</iframe>
+
+[Download our presentation slides](presentation/presentation.pdf)
+
+
 ## Conclusion
 
 Our analysis shows that instant noodle ratings vary across countries, brands, and packaging styles. Malaysia, Indonesia, and Singapore have some of the highest average country ratings. However, Japan has a much larger number of reviews. This shows that review volume and average rating do not always move together.
