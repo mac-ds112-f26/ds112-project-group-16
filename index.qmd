@@ -1,10 +1,631 @@
 ---
-title: "Report"
+title: "Which Countries Make the Best Instant Noodles?"
+author: "Ivy Lin & Angel Yan"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+    code-tools: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
 ---
 
-Your report goes here.
+## Introduction
+
+We both enjoy eating instant noodles. They are quick and convenient, but there are so many brands and flavors to choose from. We wanted to find out how instant noodle ratings differ across countries and whether some brands or packaging styles stand out.
+
+In this project, we look at ratings from The Ramen Rater. We compare countries and brands, and we also explore how ratings are distributed. Rather than assuming that the highest average rating means a country makes the best noodles, we look at review counts and rating distributions as well.
+
+## Research Questions
+
+1. How do instant noodle ratings vary across countries? Which countries have the highest average ratings, and how many products from each country have been reviewed?
+2. How are ratings distributed across countries? Do countries with similar average ratings also have similar rating distributions?
+3. How do ratings differ across brands? Are the most-reviewed brands also the highest-rated?
+4. Which packaging styles are most common, and how do their ratings compare?
+5. Do packaging styles receive similar ratings across different countries?
+
+## Data Source and Description
+
+Our dataset comes from **The Ramen Rater**, a website that reviews instant noodle products from different countries. We obtained it through the TidyTuesday project, which published the data on June 4, 2019.
+
+The original dataset contains 3,180 reviews and six variables: review number, brand, variety, packaging style, country, and star rating. We first loaded the data and checked its structure before starting the analysis.
 
 ```{r}
-# a test code chunk
+library(tidyverse)
+
+ramen <- read_csv("data/raw/ramen_ratings.csv")
+
 ```
 
+```{r}
+library(tidyverse)
+library(ggplot2)
+library(DataExplorer)
+library(janitor)
+library(gtsummary)
+
+ramen <- read_csv("data/raw/ramen_ratings.csv")
+glimpse(ramen)
+```
+
+## Getting to Know the Data
+
+We started by looking at the variables and the summary statistics. This helped us understand the structure of the dataset and the range of ratings before making comparisons.
+
+```{r}
+glimpse(ramen)
+```
+
+```{r}
+summary(ramen)
+```
+
+```{r}
+introduce(ramen) # rows and column
+```
+
+The mean rating is 3.688, while the median is 3.75. The middle 50% of ratings fall between 3.25 and 4.50. This suggests that ratings are generally concentrated toward the higher end of the scale.
+
+## Checking Missing Values and Zero Ratings
+
+Before comparing ratings, we checked which records had missing values. We also wanted to know whether the zero-star ratings were actual reviews or missing data. These two cases need to be treated differently.
+
+```{r}
+# Check missing values
+colSums(is.na(ramen))
+
+ramen |>
+  filter(is.na(stars))
+
+ramen |>
+  filter(stars == 0)
+
+problems(ramen)
+```
+
+```{r}
+library(visdat)
+
+vis_dat(ramen)
+```
+
+::: {.callout-note}
+**Initial Data Observations**
+
+The dataset contains 3,180 reviews and six variables. Most variables are complete, but there are missing values in `review_number`, `style`, and `stars`.
+
+The average rating is 3.688 and the median is 3.75. The middle 50% of ratings fall between 3.25 and 4.50.
+
+Before comparing ratings, we checked the missing star ratings and investigated the zero-star reviews.
+:::
+
+## Investigating Zero-Star Reviews
+
+We looked more closely at the zero-star reviews and the records with missing star ratings. This helped us decide which observations could be included in the rating analysis.
+
+```{r}
+ramen |>
+  filter(stars == 0) |>
+  select(brand, variety, style, country, stars)
+```
+
+```{r}
+ramen |>
+  filter(is.na(stars)) |>
+  select(brand, variety, style, country, stars)
+```
+
+```{r}
+ramen |>
+  filter(stars == 0) |>
+  count(country, sort = TRUE)
+```
+
+```{r}
+ramen |>
+  filter(stars == 0) |>
+  select(variety, style, country, stars)
+```
+
+```{r}
+ramen |>
+  filter(stars == 0) |>
+  count(style, sort = TRUE)
+```
+
+```{r}
+ramen |>
+  filter(is.na(stars)) |>
+  count(brand, sort = TRUE)
+```
+
+## Data Cleaning
+
+We removed reviews with missing star ratings because they cannot be used to calculate average ratings. We kept the zero-star reviews because zero is a valid rating on The Ramen Rater's 0-to-5 scale.
+
+```{r}
+ramen_rated <- ramen |>
+  filter(!is.na(stars))
+
+dim(ramen_rated)
+```
+
+```{r}
+colSums(is.na(ramen_rated))
+```
+
+::: {.callout-note}
+**Data Cleaning Decisions**
+
+We kept the 33 zero-rated products because zero represents the lowest possible rating rather than a missing value.
+
+We removed the 14 reviews with missing star ratings from the rating analysis. We kept the original dataset unchanged and created a separate dataset for the analysis.
+
+After removing the missing star ratings, the cleaned dataset contains 3,166 reviews.
+:::
+
+## Overall Rating Distribution
+
+Before comparing countries or brands, we looked at how ratings are distributed across all reviews. This gives us a general picture of how products are rated on the website.
+
+```{r}
+ggplot(ramen_rated, aes(x = factor(stars))) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Instant Noodle Ratings",
+    x = "Star Rating",
+    y = "Number of Reviews"
+  ) +
+  theme_gray() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
+## How Do Ratings Differ Across Countries?
+
+We first calculated the average rating and the number of reviews for each country. Looking at both measures is important because a high average based on a small number of reviews may tell a different story from an average based on many reviews.
+
+```{r}
+country_summary <- ramen_rated |>
+  group_by(country) |>
+  summarise(
+    average_rating = mean(stars),
+    total_reviews = n()
+  ) |>
+  arrange(desc(average_rating))
+
+country_summary
+```
+
+### Ratings Around the World
+
+The map gives us a geographic overview of average instant noodle ratings. It includes countries and regions with at least 10 rated reviews. Gray areas do not have a mapped rating in this analysis.
+
+```{r}
+library(maps)
+library(mosaic)
+
+# country boundaries
+world_map <- map_data("world")
+
+# set country plot data
+country_plot_data <- ramen_rated |>
+  group_by(country) |>
+  summarise(average_rating = mean(stars), total_reviews = n()) |>
+  filter(total_reviews >= 10)
+
+# country names in the map
+country_map <- country_plot_data |>
+  mutate(country = if_else(country == "United States", "USA", country))
+
+# map average ratings by country
+# Show all countries in the background
+world_background <- world_map |>
+  distinct(region)
+```
+
+```{r}
+# World map of average ratings
+ggplot() +
+  geom_map(data = world_background, aes(map_id = region), map = world_map, fill = "grey", color = "white") +
+  geom_map(data = country_map, aes(map_id = country, fill = average_rating), map = world_map, color = "white") +
+  expand_limits(x = world_map$long, y = world_map$lat) +
+  scale_fill_gradientn(colors = c("yellow", "darkblue")) +
+  theme_map() +
+  labs(
+    title = "Instant Noodle Ratings Around the World",
+    subtitle = "Countries and regions with at least 10 rated reviews",
+    fill = "Average Rating",
+    caption = "Gray means areas without a mapped rating"
+  )
+```
+
+### Comparing Average Ratings and Review Counts
+
+The next plots compare average ratings across countries. The size of each point represents the number of reviews. This makes it easier to see whether countries with more reviews also have higher average ratings.
+
+```{r}
+# ratings by country
+country_plot_data <- ramen_rated |>
+  group_by(country) |>
+  summarise(
+    average_rating = mean(stars),
+    total_reviews = n(),
+    .groups = "drop"
+  ) |>
+  filter(total_reviews >= 10) |>
+  arrange(average_rating)
+
+ggplot(country_plot_data,
+       aes(x = average_rating,
+           y = reorder(country, average_rating),
+           size = total_reviews)) +
+  geom_point(alpha = 0.7, color = "blue") +
+  labs(
+    title = "Average Instant Noodle Ratings by Country",
+    x = "Average rating",
+    y = "Country",
+    size = "Number of reviews"
+  ) +
+  xlim(2, 5)
+```
+
+```{r}
+ggplot(
+  country_summary |> filter(total_reviews >= 10),
+  aes(
+    x = average_rating,
+    y = reorder(country, average_rating),
+    color = average_rating,
+    size = total_reviews
+  )
+) +
+  geom_point() +
+  scale_color_gradient(low = "skyblue", high = "tomato") +
+  labs(
+    title = "Average Ratings by Country",
+    x = "Average Rating",
+    y = "Country",
+    color = "Average Rating",
+    size = "Number of Reviews"
+  ) +
+  theme_gray()
+```
+
+Malaysia, Indonesia, and Singapore are among the countries with the highest average ratings. Malaysia has an average rating of 4.16 across 181 reviews. Japan has an average rating of 3.91 across 529 reviews. Japan has many more reviews, but its average rating is lower than Malaysia's.
+
+This shows why review counts matter when we compare countries. The country with the most reviews does not automatically have the highest average rating.
+
+### Looking Beyond Average Ratings
+
+Average ratings do not show the full picture. Two countries can have similar averages but different rating distributions. We used boxplots to look at the spread of ratings and identify low-rated outliers.
+
+```{r, fig.width=15, fig.height=18}
+# Rating Distribution by Country
+ggplot(
+  ramen_rated,
+  aes(
+    x = stars,
+    y = reorder(country, stars, FUN = median)
+  )
+) +
+  geom_boxplot(
+    fill = "white",
+    color = "black",
+    width = 0.65,
+    linewidth = 0.8
+  ) +
+  labs(
+    title = "Instant Noodle Ratings Across Countries",
+    x = "Star Rating",
+    y = "Country"
+  ) +
+  theme_bw(base_size = 14) +
+  theme_gray()
+```
+
+To make the comparison easier to read, we also looked at countries with at least 10 rated reviews.
+
+```{r}
+# Select countries with at least 10 reviews
+country_counts <- ramen_rated |>
+  count(country) |>
+  filter(n >= 10)
+
+ramen_country <- ramen_rated |>
+  filter(country %in% country_counts$country)
+```
+
+```{r, fig.width=15, fig.height=12}
+# Rating Distribution by Country
+ggplot(
+  ramen_country,
+  aes(
+    x = stars,
+    y = reorder(country, stars, FUN = median)
+  )
+) +
+  geom_boxplot(
+    fill = "white",
+    color = "black",
+    width = 0.65,
+    linewidth = 0.8
+  ) +
+  labs(
+    title = "Instant Noodle Ratings Across Countries",
+    subtitle = "Countries with at least 10 rated reviews",
+    x = "Star Rating",
+    y = "Country"
+  ) +
+  theme_gray(base_size = 16) +
+  theme(
+    axis.text.x = element_text(size = 18),
+    axis.text.y = element_text(size = 17),
+    axis.title.x = element_text(size = 20),
+    axis.title.y = element_text(size = 20),
+    plot.title = element_text(size = 23),
+    plot.subtitle = element_text(size = 17)
+  )
+```
+
+The boxplots help us see differences that are not obvious from the averages alone. Some countries have a wider range of ratings, while others have ratings that are more concentrated. This is why it is useful to consider both the average and the distribution.
+
+## How Do Ratings Differ Across Brands?
+
+We next looked at brand ratings. We selected the 15 most-reviewed brands so that the comparison would focus on brands with more reviews. The chart shows average ratings alongside the number of reviews for each brand.
+
+```{r, fig.width=10, fig.height=8}
+
+brand_summary <- ramen_rated |>
+  group_by(brand) |>
+  summarise(
+    average_rating = mean(stars),
+    total_reviews = n(),
+    .groups = "drop"
+  ) |>
+  slice_max(total_reviews, n = 15) |>
+  mutate(brand = reorder(brand, average_rating))
+
+ggplot(brand_summary,
+       aes(x = average_rating, y = brand)) +
+  geom_segment(
+    aes(x = 0, xend = average_rating,
+        yend = brand),
+    color = "black"
+  ) +
+  geom_point(
+    aes(color = total_reviews),
+    size = 4
+  ) +
+  scale_color_gradient(
+    low = "skyblue",
+    high = "red"
+  ) +
+  scale_x_continuous(
+    limits = c(0, 5),
+    breaks = 0:5
+  ) +
+  labs(
+    x = "Average Rating",
+    y = "Brand",
+    color = "Number of Reviews"
+  ) +
+  theme_gray(base_size = 13)
+```
+
+### Comparing Brands Within Countries
+
+We then focused on Malaysia, Indonesia, Singapore, and Japan. These countries were selected based on the patterns we saw in the country comparison. We looked at the most-reviewed brands in each country and compared their share of reviews.
+
+```{r}
+# delete reviews with missing star ratings
+ramen_rated <- ramen |>
+  filter(!is.na(stars))
+
+# the most reviewed brands in these four countries, since they are popular in previous analysis.
+ramen_rated |>
+  filter(country %in% c("Malaysia", "Indonesia", "Singapore", "Japan")) |>
+  count(country, brand) |>
+  arrange(country, desc(n))
+```
+
+```{r}
+# calculate the % of brands in these countries
+ramen_rated |>
+  filter(country %in% c("Malaysia", "Indonesia", "Singapore", "Japan")) |>
+  count(country, brand) |>
+  group_by(country) |>
+  mutate(percent = round(n / sum(n) * 100, 1)) |>
+  arrange(country, desc(n)) |>
+  filter(row_number() <= 5)
+```
+
+```{r}
+# compare brand ratings within each country. (to analyze the graph closer, only select the top 5 brand)
+brand_country <- ramen_rated |>
+  filter(country %in% c("Malaysia", "Indonesia", "Singapore", "Japan")) |>
+  group_by(country, brand) |>
+  summarise(average_rating = mean(stars), n = n()) |>
+  group_by(country) |>
+  mutate(percent = round(n / sum(n) * 100, 1)) |>
+  arrange(country, desc(n)) |>
+  filter(row_number() <= 5)
+```
+
+```{r}
+ggplot(brand_country, aes(x = average_rating, y = brand, size = n, color = country)) +
+  geom_point() +
+  labs(title = "Brand Ratings Within Countries", x = "Average Rating", y = "Brand", size = "# of Reviews", color = "Country")
+```
+
+The most-reviewed brands are not necessarily the highest-rated. Indomie accounts for about 36% of Indonesia's reviews and has an average rating slightly above 4. Japan has many reviews for Nissin, but a larger number of reviews does not automatically mean a higher rating.
+
+Malaysia and Singapore also have highly rated brands such as MyKuali and Prima Taste. These brands have fewer reviews but receive higher average ratings.
+
+## Does Packaging Style Relate to Ratings?
+
+After looking at countries and brands, we wanted to see whether packaging style might also be related to ratings. We focused on four styles: Pack, Bowl, Cup, and Tray.
+
+### Which Packaging Styles Are Most Common?
+
+We first counted how many reviews belonged to each packaging style. This shows which types of products appear most often in the dataset.
+
+```{r}
+packaging_count <- ramen |>
+  filter(style %in% c("Pack", "Bowl", "Cup", "Tray")) |>
+  count(style)
+
+ggplot(packaging_count, aes(x = reorder(style, -n), y = n)) +
+  geom_col(fill = "lightblue") +
+  geom_text(aes(label = n)) +
+  labs(
+    title = "most common packaging styles",
+    x = "Packaging Style",
+    y = "Number of Reviews"
+  ) +
+  theme_minimal()
+```
+
+Pack is the most common packaging style, followed by Bowl and Cup. The styles are not equally represented in the dataset.
+
+```{r}
+# janitor
+ramen |>
+  tabyl(style) |>
+  adorn_pct_formatting()
+```
+
+### How Do Ratings Differ Across Packaging Styles?
+
+Next, we compared the rating distributions for the four packaging styles. The boxplot helps us see their medians and the range of ratings.
+
+```{r}
+# avoid n/a data
+ramen_style <- ramen |>
+  filter(
+    style %in% c("Pack", "Bowl", "Cup", "Tray"),
+    stars >= 0
+  )
+
+ggplot(ramen_style, aes(x = style, y = stars)) +
+  geom_boxplot(fill = "pink", color = "black") +
+  labs(
+    title = "How Do Ratings Differ Across Packaging Styles?",
+    x = "Packaging Style",
+    y = "Rating"
+  )
+```
+
+Bowl, Pack, and Tray have similar median ratings of around 3.75. Cup has a slightly lower median rating of around 3.5. All four packaging styles have some very low-rated outliers. This suggests that packaging style alone may not explain the differences in ratings.
+
+```{r}
+#gtsummary
+ramen_style |>
+  tbl_summary(
+    by = style,
+    include = stars
+  )
+```
+
+### Which Packaging Styles Have the Most High Ratings?
+
+We also compared the percentage of products rated 4 stars or above. This gives us another way to look at the differences between packaging styles.
+
+```{r}
+high_ratings <- ramen_style |>
+  group_by(style) |>
+  summarise(
+    percent_high = mean(stars >= 4) * 100
+  )
+
+ggplot(high_ratings, aes(x = reorder(style, -percent_high), y = percent_high)) +
+  geom_col(fill = "lightblue") +
+  geom_text(aes(label = round(percent_high, 2))) +
+  labs(
+    title = "Which Packaging Styles Have the Most High Ratings?",
+    subtitle = "Percentage of noodles rated 4 stars or above",
+    x = "Packaging Style",
+    y = "High Ratings (%)"
+  )
+```
+
+Pack has the highest percentage of products rated 4 stars or above at 45.21%. Bowl follows at 44.93%, and Tray is at 44.20%. Cup has a lower percentage at 31.66%.
+
+The percentages for Pack, Bowl, and Tray are quite close. However, the number of reviews for each style is different. Packaging style may be related to ratings, but it may not be the main factor.
+
+```{r}
+#gtsummary
+ramen_style |>
+  tbl_summary(
+    by = style,
+    include = stars
+  )
+```
+
+### Do Packaging Styles Receive Similar Ratings Across Countries?
+
+We also compared packaging styles in Malaysia, Indonesia, Singapore, and Japan. This helps us see whether the patterns are similar across countries.
+
+```{r}
+country_style <- ramen_rated |>
+  filter(country %in% c("Malaysia", "Indonesia", "Singapore", "Japan"), style %in% c("Pack", "Bowl", "Cup", "Tray")) |>
+  group_by(country, style) |>
+  summarise(average_rating = mean(stars), total_reviews = n())
+```
+
+```{r}
+ggplot(country_style, aes(x = style, y = average_rating, size = total_reviews)) +
+  geom_point(color = "darkblue") +
+  labs(title = "Packaging Style Ratings Across Countries", x = "Packaging Style", y = "Average Rating", size = "# of Reviews") +
+  facet_wrap(~country)
+```
+
+Pack noodles have the largest number of reviews overall and are the most-reviewed packaging style in most of the four countries.
+
+Cup noodles have the lowest average ratings in Malaysia, Japan, and Singapore. They also score lower than Pack noodles in Indonesia. Pack noodles generally receive higher ratings and have more reviews in most of these countries.
+
+Tray noodles have high ratings in Indonesia and Singapore, but their sample sizes are small. We should be careful when comparing these results with packaging styles that have many more reviews.
+
+## A Closer Look at Three Comparisons
+
+To look more closely at the patterns, we compared Malaysia and Japan, MyKuali and Nissin, and Pack and Cup. These comparisons bring together the country, brand, and packaging results from the earlier sections.
+
+```{r}
+#compare Malaysia and Japan
+country_plot_data |>
+  filter(country %in% c("Malaysia", "Japan")) |>
+  arrange(desc(average_rating))
+
+#compare brand of MyKuali and Nissin
+brand_country |>
+  filter(
+    (country == "Malaysia" & brand == "MyKuali") |
+    (country == "Japan" & brand == "Nissin")
+  )
+
+# compare pack and cup
+high_ratings |>
+  filter(style %in% c("Pack", "Cup"))
+```
+
+## Conclusion
+
+Our analysis shows that instant noodle ratings vary across countries, brands, and packaging styles. Malaysia, Indonesia, and Singapore have some of the highest average country ratings. However, Japan has a much larger number of reviews. This shows that review volume and average rating do not always move together.
+
+The brand comparison shows a similar pattern. The most-reviewed brands are not necessarily the highest-rated. MyKuali and Prima Taste receive high ratings despite having fewer reviews, while Indomie makes up a large share of Indonesia's reviews.
+
+Packaging styles are also unevenly represented. Pack is the most common style and generally performs well in the comparisons. Bowl, Pack, and Tray have similar median ratings and percentages of high ratings, while Cup tends to receive lower ratings. The comparison across countries also shows that packaging patterns are not exactly the same everywhere.
+
+Overall, no single factor explains the ratings on its own. Looking at countries, brands, packaging styles, and review counts together gives us a better understanding of the patterns in The Ramen Rater data.
+
+## Limitations and Future Work
+
+There are some limitations to this analysis. The ratings come from The Ramen Rater and do not represent all instant noodle consumers. The number of reviews also varies across countries, brands, and packaging styles. Some comparisons, especially those involving Tray noodles, are based on relatively few reviews.
+
+Our results describe patterns in this dataset. They do not show that a particular country or packaging style causes higher ratings.
+
+For future work, we could include reviews from more sources and explore other product characteristics. We could also return to our original interest in spicy and non-spicy varieties to see whether flavor is related to ratings.
