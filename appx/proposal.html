@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -27,41 +27,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -72,7 +37,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../appx/case-study.html" rel="next">
-<link href="../eda/eda-member3.html" rel="prev">
+<link href="../eda/eda-member2.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -81,9 +46,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -326,8 +291,8 @@ cookieconsent.run({
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      <img src="../logo.png" alt="Instant Noodle Ranking" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../logo.png" alt="Instant Noodle Ranking" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Instant Noodle Ranking</a> 
@@ -350,7 +315,7 @@ cookieconsent.run({
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Which Countries Make the Best Instant Noodles?</span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Report</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -364,17 +329,12 @@ cookieconsent.run({
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 1 Na Lin Initial</span></a>
+  <a href="../eda/eda-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Na L.</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2: Angel Yan</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Angel Y.</span></a>
   </div>
 </li>
       </ul>
@@ -396,21 +356,6 @@ cookieconsent.run({
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../appx/case-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Case Study</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wa/wa-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wa/wa-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../wa/wa-member3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
   </div>
 </li>
       </ul>
@@ -442,7 +387,7 @@ cookieconsent.run({
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appx/proposal.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appx/proposal.html"><span class="chapter-title">Proposal</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Appendix A — Proposal</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">Appendix A — Proposal</h1>
 <p class="subtitle lead">Instant Noodle Ranking: Which Countries Make the Best Instant Noodles?</p>
 </div>
 
@@ -475,7 +420,6 @@ cookieconsent.run({
 <ol type="1">
 <li>How do instant noodle ratings vary across countries? Which countries have the highest average ratings, and how many products from each country have been reviewed?</li>
 <li>How do ratings differ across brands and packaging styles? Do certain brands or packaging types, such as cups, bowls, or packs, tend to receive higher ratings?</li>
-<li>Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?</li>
 </ol>
 </section>
 <section id="motivation" class="level2">
@@ -503,8 +447,6 @@ cookieconsent.run({
 <h2 class="anchored" data-anchor-id="research-implementation-plan">Research Implementation Plan:</h2>
 <p>We will track our progress using GitHub and in person. Keep share responsibility for the project. here is the draft for the future plan. 1. PM1: Proposal: Lead - Angel 10/30 2. PM2: Effective Teamwork: Lead - Ivy 11/6 3. PM3: Case Study: Lead - Angel 11/13 4. PM4: EDA: Lead - Ivy 11/20 5. PM5: Progress Presentation: Lead - Angel &amp; Ivy 6. PM6: Initial Presentations: Lead - Angel &amp; Ivy 7. PM7: Deliverables + Evaluation: Lead - Angel &amp; Ivy</p>
 
-
-<!-- -->
 
 </section>
 
@@ -592,57 +534,6 @@ cookieconsent.run({
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -980,8 +871,8 @@ cookieconsent.run({
   </script>
 <nav class="page-navigation column-body">
   <div class="nav-page nav-page-previous">
-      <a href="../eda/eda-member3.html" class="pagination-link" aria-label="Member 3 First Name &amp; Last Name Initial">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></span>
+      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Angel Y.">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Angel Y.</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -989,63 +880,7 @@ cookieconsent.run({
         <span class="nav-page-text"><span class="chapter-title">Case Study</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Proposal"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="an">subtitle:</span><span class="co"> "Instant Noodle Ranking: Which Countries Make the Best Instant Noodles?"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="an">author:</span><span class="co"> "Ivy Lin &amp; Angel Yan"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="co">---</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="fu">## Project Description</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>Instant noodles are a popular and convenient food around the world, but they have many different flavors, brands, and packaging styles. In this project, we want to explore how instant noodle ratings vary across countries and what characteristics are associated with higher ratings. We are using data from The Ramen Rater (https://www.theramenrater.com/). We will compare ratings by country, brand, and packaging style (cup, bowl, pack, etc.). We are also interested in whether spicy instant noodles tend to receive higher ratings than other flavors. We hope to discover patterns in instant noodle ratings through geographic and statistical visualizations and explore what makes certain flavors stand out.</span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a><span class="fu">## Research Questions:</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a><span class="ss">1. </span>How do instant noodle ratings vary across countries? Which countries have the highest average ratings, and how many products from each country have been reviewed?</span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a><span class="ss">2. </span>How do ratings differ across brands and packaging styles? Do certain brands or packaging types, such as cups, bowls, or packs, tend to receive higher ratings?</span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a><span class="ss">3. </span>Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?</span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a><span class="fu">## Motivation:</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>We have been eating instant noodles during the semester since we don't have a meal plan, and this is the fastest food we can get in the afternoon. Instant noodles are also a familiar food for many people. They are pretty affordable, convenient, and available in a wide variety of flavors from different countries. We are curious about more flavors and whether the instant noodles we personally enjoy are also highly rated by reviewers. It should also reflect different regional food cultures and preferences. By comparing ratings across countries and product characteristics, we hope to better understand the variety of instant noodles available around the world and discover some unexpected patterns.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a><span class="fu">## Potential Dataset:</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>Dataset: The Ramen Rater - Instant Noodle ratings</span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>Source: The Ramen Rater (https://www.theramenrater.com/#google_vignette)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>Description: We found this on Google, and The Ramen Rater is a website that has a lot of reviews about instant noodles from around the world.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a>Dataset variables: The reviews include information about instant noodle products, such as their brands, countries, varieties (name or flavor), packaging styles, and star ratings (0-5).</span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a>We plan to use these variables to compare average ratings across countries, brands, and packaging styles. We may also categorize varieties based on flavor-related keywords in their names to investigate whether spicy noodles tend to receive higher ratings.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a>Since these ratings come from every single reviewer rather than a representative sample of consumers, our findings will describe patterns in The Ramen Rater's reviews rather than universal preferences.</span>
-<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a><span class="fu">## Communication Plan: </span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a>We will primarily communicate through WeChat and WhatsApp to share updates, discuss ideas, and coordinate project tasks. Usually, we will set a meeting time to work on the project. We should respond to messages within 12 hours. We will schedule meetings based on our availability (probably on weekends or before the deadline) to see progress, solve issues, and work on next steps. We will also use GitHub to track and help each other with our tasks, share code, and collaborate on the project.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a><span class="fu">## Team Roles:</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a>Angel will be the main contact and will review our code. Ivy will oversee the project as the technical lead. We will both contribute to data collection, cleaning, analysis, viz, and writing. Also regularly review each other's work and make decisions together.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a><span class="fu">## Conflict: </span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>For the deadline, we should set a tentative deadline before the deadline date. Then we can have more time to review the project, help each other, and update each other on our progress to avoid last-minute problems and ghosting.</span>
-<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>We should also discuss our reasoning and consider which option can better support our research question and meet the course requirements if we disagree on a project decision. For the code, if we have different solutions, then write both for different viz or ask for help to see which viz is better and cleaner.</span>
-<span id="cb1-44"><a href="#cb1-44" aria-label="44"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a><span class="fu">## Research Implementation Plan: </span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a>We will track our progress using GitHub and in person. Keep share responsibility for the project.</span>
-<span id="cb1-48"><a href="#cb1-48" aria-label="48"></a>here is the draft for the future plan.</span>
-<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a><span class="ss">1. </span>PM1: Proposal: Lead - Angel 10/30</span>
-<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a><span class="ss">2. </span>PM2: Effective Teamwork: Lead - Ivy 11/6</span>
-<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a><span class="ss">3. </span>PM3: Case Study: Lead - Angel 11/13</span>
-<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a><span class="ss">4. </span>PM4: EDA: Lead - Ivy 11/20</span>
-<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a><span class="ss">5. </span>PM5: Progress Presentation: Lead - Angel &amp; Ivy</span>
-<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a><span class="ss">6. </span>PM6: Initial Presentations: Lead - Angel &amp; Ivy</span>
-<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a><span class="ss">7. </span>PM7: Deliverables + Evaluation: Lead - Angel &amp; Ivy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
