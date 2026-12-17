@@ -359,7 +359,6 @@ cookieconsent.run({
 <a href="#rating-distribution_reviers" id="toc-rating-distribution_reviers" class="nav-link" data-scroll-target="#rating-distribution_reviers">Rating Distribution_Reviers</a>
   <ul class="collapse">
 <li><a href="#research-question-2" id="toc-research-question-2" class="nav-link" data-scroll-target="#research-question-2">Research Question 2</a></li>
-  <li><a href="#research-question-3" id="toc-research-question-3" class="nav-link" data-scroll-target="#research-question-3">Research Question 3</a></li>
   </ul>
 </li>
   </ul></nav>
@@ -393,91 +392,970 @@ cookieconsent.run({
 <p>The dataset used in this analysis comes from The Ramen Rater, a website that reviews instant noodle products from different countries. I obtained the dataset from the TidyTuesday project, which published the data on June 4, 2019.</p>
 <p>The dataset contains 3,180 reviews and six variables, including brand, variety, packaging style, country, and star rating.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 3,180
-Columns: 6
-$ review_number &lt;dbl&gt; 3180, 3179, 3178, 3177, 3176, 3175, 3174, 3173, 3172, 31…
-$ brand         &lt;chr&gt; "Yum Yum", "Nagatanien", "Acecook", "Maison de Coree", "…
-$ variety       &lt;chr&gt; "Tem Tem Tom Yum Moo Deng", "tom Yum Kung Rice Vermicell…
-$ style         &lt;chr&gt; "Cup", "Pack", "Cup", "Cup", "Tray", "Cup", "Pack", "Pac…
-$ country       &lt;chr&gt; "Thailand", "Japan", "Japan", "France", "Japan", "Japan"…
-$ stars         &lt;dbl&gt; 3.75, 2.00, 2.50, 3.75, 5.00, 3.50, 3.75, 5.00, 3.50, 4.…</code></pre>
+<div class="cell-output-display">
+<div id="lxetvqtlbb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lxetvqtlbb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lxetvqtlbb thead, #lxetvqtlbb tbody, #lxetvqtlbb tfoot, #lxetvqtlbb tr, #lxetvqtlbb td, #lxetvqtlbb th {
+  border-style: none;
+}
+
+#lxetvqtlbb p {
+  margin: 0;
+  padding: 0;
+}
+
+#lxetvqtlbb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lxetvqtlbb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lxetvqtlbb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lxetvqtlbb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lxetvqtlbb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lxetvqtlbb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lxetvqtlbb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lxetvqtlbb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lxetvqtlbb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lxetvqtlbb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lxetvqtlbb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lxetvqtlbb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lxetvqtlbb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lxetvqtlbb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lxetvqtlbb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxetvqtlbb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lxetvqtlbb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lxetvqtlbb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lxetvqtlbb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxetvqtlbb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lxetvqtlbb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxetvqtlbb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lxetvqtlbb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxetvqtlbb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lxetvqtlbb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lxetvqtlbb .gt_left {
+  text-align: left;
+}
+
+#lxetvqtlbb .gt_center {
+  text-align: center;
+}
+
+#lxetvqtlbb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lxetvqtlbb .gt_font_normal {
+  font-weight: normal;
+}
+
+#lxetvqtlbb .gt_font_bold {
+  font-weight: bold;
+}
+
+#lxetvqtlbb .gt_font_italic {
+  font-style: italic;
+}
+
+#lxetvqtlbb .gt_super {
+  font-size: 65%;
+}
+
+#lxetvqtlbb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lxetvqtlbb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lxetvqtlbb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lxetvqtlbb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lxetvqtlbb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lxetvqtlbb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lxetvqtlbb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lxetvqtlbb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lxetvqtlbb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="Minimum" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Minimum</th>
+<th id="Q1" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Q1</th>
+<th id="Median" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Median</th>
+<th id="Mean" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Mean</th>
+<th id="Q3" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Q3</th>
+<th id="Maximum" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Maximum</th>
+</tr></thead>
+<tbody class="gt_table_body"><tr class="odd">
+<td class="gt_row gt_right" headers="Minimum">0</td>
+<td class="gt_row gt_right" headers="Q1">3.25</td>
+<td class="gt_row gt_right" headers="Median">3.75</td>
+<td class="gt_row gt_right" headers="Mean">3.688298</td>
+<td class="gt_row gt_right" headers="Q3">4.5</td>
+<td class="gt_row gt_right" headers="Maximum">5</td>
+</tr></tbody>
+</table>
 </div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code> review_number          brand           variety           style     
- Min.   :   1.0   Length   :3180   Length   :3180   Length   :3180  
- 1st Qu.: 795.5   N.unique : 456   N.unique :2971   N.unique :   8  
- Median :1590.0   N.blank  :   0   N.blank  :   0   N.blank  :   0  
- Mean   :1590.1   Min.nchar:   1   Min.nchar:   3   Min.nchar:   3  
- 3rd Qu.:2384.5   Max.nchar:  34   Max.nchar:  96   Max.nchar:  10  
- Max.   :3180.0                                     NAs      :   2  
- NAs    :1                                                          
-      country         stars      
- Length   :3180   Min.   :0.000  
- N.unique :  44   1st Qu.:3.250  
- N.blank  :   0   Median :3.750  
- Min.nchar:   2   Mean   :3.688  
- Max.nchar:  13   3rd Qu.:4.500  
-                  Max.   :5.000  
-                  NAs    :14     </code></pre>
 </div>
 </div>
 <p>Finding: The median rating (3.75) is slightly higher than the mean rating (3.688)</p>
 </section><section id="investigate-missing-values-and-zero-ratings" class="level2"><h2 class="anchored" data-anchor-id="investigate-missing-values-and-zero-ratings">Investigate missing values and zero ratings</h2>
 <p>Before cleaning, I want to know exactly which records are missing ratings and whether the zero ratings are actual observations.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>review_number         brand       variety         style       country 
-            1             0             0             2             0 
-        stars 
-           14 </code></pre>
+<div class="cell-output-display">
+<div id="pjggufvkpl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pjggufvkpl table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#pjggufvkpl thead, #pjggufvkpl tbody, #pjggufvkpl tfoot, #pjggufvkpl tr, #pjggufvkpl td, #pjggufvkpl th {
+  border-style: none;
+}
+
+#pjggufvkpl p {
+  margin: 0;
+  padding: 0;
+}
+
+#pjggufvkpl .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#pjggufvkpl .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#pjggufvkpl .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#pjggufvkpl .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#pjggufvkpl .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#pjggufvkpl .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#pjggufvkpl .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#pjggufvkpl .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#pjggufvkpl .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#pjggufvkpl .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#pjggufvkpl .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#pjggufvkpl .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#pjggufvkpl .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#pjggufvkpl .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#pjggufvkpl .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pjggufvkpl .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#pjggufvkpl .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#pjggufvkpl .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#pjggufvkpl .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pjggufvkpl .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#pjggufvkpl .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pjggufvkpl .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#pjggufvkpl .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pjggufvkpl .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pjggufvkpl .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pjggufvkpl .gt_left {
+  text-align: left;
+}
+
+#pjggufvkpl .gt_center {
+  text-align: center;
+}
+
+#pjggufvkpl .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#pjggufvkpl .gt_font_normal {
+  font-weight: normal;
+}
+
+#pjggufvkpl .gt_font_bold {
+  font-weight: bold;
+}
+
+#pjggufvkpl .gt_font_italic {
+  font-style: italic;
+}
+
+#pjggufvkpl .gt_super {
+  font-size: 65%;
+}
+
+#pjggufvkpl .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#pjggufvkpl .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#pjggufvkpl .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#pjggufvkpl .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#pjggufvkpl .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#pjggufvkpl .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#pjggufvkpl .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#pjggufvkpl .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#pjggufvkpl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">variable</th>
+<th id="missing_values" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">missing_values</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">review_number</td>
+<td class="gt_row gt_right" headers="missing_values">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">brand</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">variety</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">style</td>
+<td class="gt_row gt_right" headers="missing_values">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">country</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">stars</td>
+<td class="gt_row gt_right" headers="missing_values">14</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 14 × 6
-   review_number brand         variety                       style country stars
-           &lt;dbl&gt; &lt;chr&gt;         &lt;chr&gt;                         &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt;
- 1          3150 Hakubaku      Baby Somen                    Pack  Japan      NA
- 2          3149 Hakubaku      Baby Udon                     Pack  Japan      NA
- 3          2641 Nanoblock     Ramen Bokki                   Pack  Japan      NA
- 4          2612 Nona Lim      Laksa Rice Noodles + Thai Cu… Pack  United…    NA
- 5          2611 Nona Lim      Tokyo Ramen + Miso Ramen Bro… Pack  United…    NA
- 6          2610 Nona Lim      Whole Wheat Ramen + Spicy Sz… Pack  United…    NA
- 7          2609 Nona Lim      Pad Thai Rice Noodles + Viet… Pack  United…    NA
- 8          2608 Nona Lim      Hakata Ramen + Thai Curry &amp; … Pack  United…    NA
- 9          2607 Nona Lim      Hakata Ramen + Miso Ramen Br… Pack  United…    NA
-10          2606 Nona Lim      Pad See Ew Rice Noodleds + S… Pack  United…    NA
-11          2605 Nona Lim      Pad See Ew Rice Noodles + Vi… Pack  United…    NA
-12          2548 Ottogi        Plain Instant Noodle No Soup… Pack  South …    NA
-13          2458 Samyang Foods Sari Ramen                    Pack  South …    NA
-14          1587 Mi E-Zee      Plain Noodles                 Pack  Malays…    NA</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 × 6
-   review_number brand            variety                    style country stars
-           &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;                      &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt;
- 1          3158 Simply Asia      Singapore Street Noodles … Box   United…     0
- 2          3129 Acecook          Super Cup Pringles Sour C… Tray  Japan       0
- 3          2972 Bowlfull         Vegetable Flavour Instant… Pack  Canada      0
- 4          2867 Nissin           Cup Noodles Sesame Chicke… Cup   United…     0
- 5          2749 Maruchan         Bariuma Goboten Udon       Bowl  Japan       0
- 6          2720 Mr. Noodles      Pho Noodle Soup Simulated… Bowl  Canada      0
- 7          2678 Maggi            Hot Heads Barbeque Pepper… Pack  India       0
- 8          2631 Isoyama Shoji    18 Prohibited              Pack  Japan       0
- 9          2527 Uni-President    Mushroom Flavor            Pack  Vietnam     0
-10          2503 Sichuan Guangyou Sweet Potato Instant Nood… Bowl  China       0
-# ℹ 23 more rows</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 0 × 5
-# ℹ 5 variables: row &lt;int&gt;, col &lt;int&gt;, expected &lt;chr&gt;, actual &lt;chr&gt;, file &lt;chr&gt;</code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -499,115 +1377,4341 @@ $ stars         &lt;dbl&gt; 3.75, 2.00, 2.50, 3.75, 5.00, 3.50, 3.75, 5.00, 3.50
 </div>
 </section><section id="investigating-zero-ratings" class="level2"><h2 class="anchored" data-anchor-id="investigating-zero-ratings">Investigating Zero Ratings</h2>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 × 5
-   brand            variety                                  style country stars
-   &lt;chr&gt;            &lt;chr&gt;                                    &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt;
- 1 Simply Asia      Singapore Street Noodles Classic Curry   Box   United…     0
- 2 Acecook          Super Cup Pringles Sour Cream &amp; Onion Y… Tray  Japan       0
- 3 Bowlfull         Vegetable Flavour Instant Noodle Soup    Pack  Canada      0
- 4 Nissin           Cup Noodles Sesame Chicken Flavor Ramen… Cup   United…     0
- 5 Maruchan         Bariuma Goboten Udon                     Bowl  Japan       0
- 6 Mr. Noodles      Pho Noodle Soup Simulated Beef Flavour   Bowl  Canada      0
- 7 Maggi            Hot Heads Barbeque Pepper Noodles        Pack  India       0
- 8 Isoyama Shoji    18 Prohibited                            Pack  Japan       0
- 9 Uni-President    Mushroom Flavor                          Pack  Vietnam     0
-10 Sichuan Guangyou Sweet Potato Instant Noodle Sour-Hot Fl… Bowl  China       0
-# ℹ 23 more rows</code></pre>
+<div class="cell-output-display">
+<div id="xxtldhtank" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xxtldhtank table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#xxtldhtank thead, #xxtldhtank tbody, #xxtldhtank tfoot, #xxtldhtank tr, #xxtldhtank td, #xxtldhtank th {
+  border-style: none;
+}
+
+#xxtldhtank p {
+  margin: 0;
+  padding: 0;
+}
+
+#xxtldhtank .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#xxtldhtank .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#xxtldhtank .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#xxtldhtank .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#xxtldhtank .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#xxtldhtank .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#xxtldhtank .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#xxtldhtank .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#xxtldhtank .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#xxtldhtank .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#xxtldhtank .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#xxtldhtank .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#xxtldhtank .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#xxtldhtank .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#xxtldhtank .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xxtldhtank .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#xxtldhtank .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#xxtldhtank .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#xxtldhtank .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xxtldhtank .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#xxtldhtank .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xxtldhtank .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#xxtldhtank .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xxtldhtank .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xxtldhtank .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xxtldhtank .gt_left {
+  text-align: left;
+}
+
+#xxtldhtank .gt_center {
+  text-align: center;
+}
+
+#xxtldhtank .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#xxtldhtank .gt_font_normal {
+  font-weight: normal;
+}
+
+#xxtldhtank .gt_font_bold {
+  font-weight: bold;
+}
+
+#xxtldhtank .gt_font_italic {
+  font-style: italic;
+}
+
+#xxtldhtank .gt_super {
+  font-size: 65%;
+}
+
+#xxtldhtank .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#xxtldhtank .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#xxtldhtank .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#xxtldhtank .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#xxtldhtank .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#xxtldhtank .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#xxtldhtank .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#xxtldhtank .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#xxtldhtank div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="brand" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">brand</th>
+<th id="variety" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">variety</th>
+<th id="style" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">style</th>
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">country</th>
+<th id="stars" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">stars</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Simply Asia</td>
+<td class="gt_row gt_left" headers="variety">Singapore Street Noodles Classic Curry</td>
+<td class="gt_row gt_left" headers="style">Box</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Acecook</td>
+<td class="gt_row gt_left" headers="variety">Super Cup Pringles Sour Cream &amp; Onion Yakisoba</td>
+<td class="gt_row gt_left" headers="style">Tray</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Bowlfull</td>
+<td class="gt_row gt_left" headers="variety">Vegetable Flavour Instant Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nissin</td>
+<td class="gt_row gt_left" headers="variety">Cup Noodles Sesame Chicken Flavor Ramen Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Maruchan</td>
+<td class="gt_row gt_left" headers="variety">Bariuma Goboten Udon</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Mr. Noodles</td>
+<td class="gt_row gt_left" headers="variety">Pho Noodle Soup Simulated Beef Flavour</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Maggi</td>
+<td class="gt_row gt_left" headers="variety">Hot Heads Barbeque Pepper Noodles</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">India</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Isoyama Shoji</td>
+<td class="gt_row gt_left" headers="variety">18 Prohibited</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Uni-President</td>
+<td class="gt_row gt_left" headers="variety">Mushroom Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Vietnam</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Sichuan Guangyou</td>
+<td class="gt_row gt_left" headers="variety">Sweet Potato Instant Noodle Sour-Hot Flavor</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Dr. McDougall's</td>
+<td class="gt_row gt_left" headers="variety">Vegan Pad Thai Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Master Kong</td>
+<td class="gt_row gt_left" headers="variety">Artificial Abalone Crab Flavor Instant Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Roland</td>
+<td class="gt_row gt_left" headers="variety">Ramen Japanese Style Quick-Cooking Alimentary Paste With Beef Artificially Flavored Soup Base</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Koyo</td>
+<td class="gt_row gt_left" headers="variety">Garlic Pepper Reduced Sodium Ramen</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Urban Noodle</td>
+<td class="gt_row gt_left" headers="variety">Authentic Street Food Black Bean</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">UK</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Samyang Foods</td>
+<td class="gt_row gt_left" headers="variety">Honey &amp; Cheese Big Bowl</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Maruchan</td>
+<td class="gt_row gt_left" headers="variety">Spicy Tomato Salsa Ramen</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Thai Smile</td>
+<td class="gt_row gt_left" headers="variety">Mushroom Rice Noodle Soup Bowl</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Vedan</td>
+<td class="gt_row gt_left" headers="variety">Wei Wei A Instant Noodles Chicken Flavor</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Baijia</td>
+<td class="gt_row gt_left" headers="variety">Broad Noodle Pickled Vegetable Artificial Beef Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Azami</td>
+<td class="gt_row gt_left" headers="variety">Kimchee Flavour Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Western Family</td>
+<td class="gt_row gt_left" headers="variety">Beef Flavour Instant Noodles</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">One Dish Asia</td>
+<td class="gt_row gt_left" headers="variety">Japanese Ramen Noodle</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Azami</td>
+<td class="gt_row gt_left" headers="variety">Kimchee Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Campbell's</td>
+<td class="gt_row gt_left" headers="variety">Hearty Noodles Thai Flavour</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Baijia</td>
+<td class="gt_row gt_left" headers="variety">Single Noble Black Bone Chicken Sweet Potato Thread</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Baijia</td>
+<td class="gt_row gt_left" headers="variety">Hot &amp; Sour Casserole Stewed Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Hsin Tung Yang</td>
+<td class="gt_row gt_left" headers="variety">Tiny Noodle With Oyster Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">US Canning</td>
+<td class="gt_row gt_left" headers="variety">Fu Chang Chinese Noodle Company Pork Seafood</td>
+<td class="gt_row gt_left" headers="style">Tray</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Tiger</td>
+<td class="gt_row gt_left" headers="variety">Onion Flaver Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Paldo</td>
+<td class="gt_row gt_left" headers="variety">Green Tea Chlorella</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Baijia</td>
+<td class="gt_row gt_left" headers="variety">Hot &amp; Sour Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Kim Ve Wong</td>
+<td class="gt_row gt_left" headers="variety">Jaopai Series: Vegetarian Instant Noodles</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 14 × 5
-   brand         variety                                     style country stars
-   &lt;chr&gt;         &lt;chr&gt;                                       &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt;
- 1 Hakubaku      Baby Somen                                  Pack  Japan      NA
- 2 Hakubaku      Baby Udon                                   Pack  Japan      NA
- 3 Nanoblock     Ramen Bokki                                 Pack  Japan      NA
- 4 Nona Lim      Laksa Rice Noodles + Thai Curry &amp; Lime Bro… Pack  United…    NA
- 5 Nona Lim      Tokyo Ramen + Miso Ramen Broth              Pack  United…    NA
- 6 Nona Lim      Whole Wheat Ramen + Spicy Szechuan Broth    Pack  United…    NA
- 7 Nona Lim      Pad Thai Rice Noodles + Vietnamese Pho Bro… Pack  United…    NA
- 8 Nona Lim      Hakata Ramen + Thai Curry &amp; Lime Broth      Pack  United…    NA
- 9 Nona Lim      Hakata Ramen + Miso Ramen Broth             Pack  United…    NA
-10 Nona Lim      Pad See Ew Rice Noodleds + Spicy Szechuan … Pack  United…    NA
-11 Nona Lim      Pad See Ew Rice Noodles + Vietnamese Pho B… Pack  United…    NA
-12 Ottogi        Plain Instant Noodle No Soup Included       Pack  South …    NA
-13 Samyang Foods Sari Ramen                                  Pack  South …    NA
-14 Mi E-Zee      Plain Noodles                               Pack  Malays…    NA</code></pre>
+<div class="cell-output-display">
+<div id="jcbmpdunyg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jcbmpdunyg table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#jcbmpdunyg thead, #jcbmpdunyg tbody, #jcbmpdunyg tfoot, #jcbmpdunyg tr, #jcbmpdunyg td, #jcbmpdunyg th {
+  border-style: none;
+}
+
+#jcbmpdunyg p {
+  margin: 0;
+  padding: 0;
+}
+
+#jcbmpdunyg .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#jcbmpdunyg .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#jcbmpdunyg .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#jcbmpdunyg .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#jcbmpdunyg .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#jcbmpdunyg .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#jcbmpdunyg .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#jcbmpdunyg .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#jcbmpdunyg .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#jcbmpdunyg .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#jcbmpdunyg .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#jcbmpdunyg .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#jcbmpdunyg .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#jcbmpdunyg .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#jcbmpdunyg .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jcbmpdunyg .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#jcbmpdunyg .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#jcbmpdunyg .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#jcbmpdunyg .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jcbmpdunyg .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#jcbmpdunyg .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jcbmpdunyg .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#jcbmpdunyg .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jcbmpdunyg .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jcbmpdunyg .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jcbmpdunyg .gt_left {
+  text-align: left;
+}
+
+#jcbmpdunyg .gt_center {
+  text-align: center;
+}
+
+#jcbmpdunyg .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#jcbmpdunyg .gt_font_normal {
+  font-weight: normal;
+}
+
+#jcbmpdunyg .gt_font_bold {
+  font-weight: bold;
+}
+
+#jcbmpdunyg .gt_font_italic {
+  font-style: italic;
+}
+
+#jcbmpdunyg .gt_super {
+  font-size: 65%;
+}
+
+#jcbmpdunyg .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#jcbmpdunyg .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#jcbmpdunyg .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#jcbmpdunyg .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#jcbmpdunyg .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#jcbmpdunyg .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#jcbmpdunyg .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#jcbmpdunyg .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#jcbmpdunyg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="brand" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">brand</th>
+<th id="variety" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">variety</th>
+<th id="style" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">style</th>
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">country</th>
+<th id="stars" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">stars</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Hakubaku</td>
+<td class="gt_row gt_left" headers="variety">Baby Somen</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Hakubaku</td>
+<td class="gt_row gt_left" headers="variety">Baby Udon</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nanoblock</td>
+<td class="gt_row gt_left" headers="variety">Ramen Bokki</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Laksa Rice Noodles + Thai Curry &amp; Lime Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Tokyo Ramen + Miso Ramen Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Whole Wheat Ramen + Spicy Szechuan Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Pad Thai Rice Noodles + Vietnamese Pho Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Hakata Ramen + Thai Curry &amp; Lime Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Hakata Ramen + Miso Ramen Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Pad See Ew Rice Noodleds + Spicy Szechuan Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_left" headers="variety">Pad See Ew Rice Noodles + Vietnamese Pho Broth</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Ottogi</td>
+<td class="gt_row gt_left" headers="variety">Plain Instant Noodle No Soup Included</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Samyang Foods</td>
+<td class="gt_row gt_left" headers="variety">Sari Ramen</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Mi E-Zee</td>
+<td class="gt_row gt_left" headers="variety">Plain Noodles</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Malaysia</td>
+<td class="gt_row gt_right" headers="stars">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 9 × 2
-  country           n
-  &lt;chr&gt;         &lt;int&gt;
-1 United States     8
-2 Canada            6
-3 China             6
-4 Japan             4
-5 Taiwan            4
-6 South Korea       2
-7 India             1
-8 UK                1
-9 Vietnam           1</code></pre>
+<div class="cell-output-display">
+<div id="ftnblrdrzu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ftnblrdrzu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ftnblrdrzu thead, #ftnblrdrzu tbody, #ftnblrdrzu tfoot, #ftnblrdrzu tr, #ftnblrdrzu td, #ftnblrdrzu th {
+  border-style: none;
+}
+
+#ftnblrdrzu p {
+  margin: 0;
+  padding: 0;
+}
+
+#ftnblrdrzu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ftnblrdrzu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ftnblrdrzu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ftnblrdrzu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ftnblrdrzu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ftnblrdrzu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ftnblrdrzu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ftnblrdrzu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ftnblrdrzu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ftnblrdrzu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ftnblrdrzu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ftnblrdrzu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ftnblrdrzu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ftnblrdrzu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ftnblrdrzu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ftnblrdrzu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ftnblrdrzu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ftnblrdrzu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ftnblrdrzu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ftnblrdrzu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ftnblrdrzu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ftnblrdrzu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ftnblrdrzu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ftnblrdrzu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ftnblrdrzu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ftnblrdrzu .gt_left {
+  text-align: left;
+}
+
+#ftnblrdrzu .gt_center {
+  text-align: center;
+}
+
+#ftnblrdrzu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ftnblrdrzu .gt_font_normal {
+  font-weight: normal;
+}
+
+#ftnblrdrzu .gt_font_bold {
+  font-weight: bold;
+}
+
+#ftnblrdrzu .gt_font_italic {
+  font-style: italic;
+}
+
+#ftnblrdrzu .gt_super {
+  font-size: 65%;
+}
+
+#ftnblrdrzu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ftnblrdrzu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ftnblrdrzu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ftnblrdrzu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ftnblrdrzu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ftnblrdrzu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ftnblrdrzu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ftnblrdrzu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ftnblrdrzu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">country</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">n</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="n">8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="n">6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="n">6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="n">4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="n">4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="n">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">India</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">UK</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Vietnam</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 33 × 4
-   variety                                             style country       stars
-   &lt;chr&gt;                                               &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt;
- 1 Singapore Street Noodles Classic Curry              Box   United States     0
- 2 Super Cup Pringles Sour Cream &amp; Onion Yakisoba      Tray  Japan             0
- 3 Vegetable Flavour Instant Noodle Soup               Pack  Canada            0
- 4 Cup Noodles Sesame Chicken Flavor Ramen Noodle Soup Cup   United States     0
- 5 Bariuma Goboten Udon                                Bowl  Japan             0
- 6 Pho Noodle Soup Simulated Beef Flavour              Bowl  Canada            0
- 7 Hot Heads Barbeque Pepper Noodles                   Pack  India             0
- 8 18 Prohibited                                       Pack  Japan             0
- 9 Mushroom Flavor                                     Pack  Vietnam           0
-10 Sweet Potato Instant Noodle Sour-Hot Flavor         Bowl  China             0
-# ℹ 23 more rows</code></pre>
+<div class="cell-output-display">
+<div id="fhtlxdroqv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fhtlxdroqv table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#fhtlxdroqv thead, #fhtlxdroqv tbody, #fhtlxdroqv tfoot, #fhtlxdroqv tr, #fhtlxdroqv td, #fhtlxdroqv th {
+  border-style: none;
+}
+
+#fhtlxdroqv p {
+  margin: 0;
+  padding: 0;
+}
+
+#fhtlxdroqv .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#fhtlxdroqv .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#fhtlxdroqv .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#fhtlxdroqv .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#fhtlxdroqv .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#fhtlxdroqv .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#fhtlxdroqv .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#fhtlxdroqv .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#fhtlxdroqv .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#fhtlxdroqv .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#fhtlxdroqv .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#fhtlxdroqv .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#fhtlxdroqv .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#fhtlxdroqv .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#fhtlxdroqv .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fhtlxdroqv .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#fhtlxdroqv .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#fhtlxdroqv .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#fhtlxdroqv .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fhtlxdroqv .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#fhtlxdroqv .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fhtlxdroqv .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#fhtlxdroqv .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fhtlxdroqv .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fhtlxdroqv .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fhtlxdroqv .gt_left {
+  text-align: left;
+}
+
+#fhtlxdroqv .gt_center {
+  text-align: center;
+}
+
+#fhtlxdroqv .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#fhtlxdroqv .gt_font_normal {
+  font-weight: normal;
+}
+
+#fhtlxdroqv .gt_font_bold {
+  font-weight: bold;
+}
+
+#fhtlxdroqv .gt_font_italic {
+  font-style: italic;
+}
+
+#fhtlxdroqv .gt_super {
+  font-size: 65%;
+}
+
+#fhtlxdroqv .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#fhtlxdroqv .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#fhtlxdroqv .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#fhtlxdroqv .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#fhtlxdroqv .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#fhtlxdroqv .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#fhtlxdroqv .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#fhtlxdroqv .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#fhtlxdroqv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="variety" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">variety</th>
+<th id="style" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">style</th>
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">country</th>
+<th id="stars" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">stars</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Singapore Street Noodles Classic Curry</td>
+<td class="gt_row gt_left" headers="style">Box</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Super Cup Pringles Sour Cream &amp; Onion Yakisoba</td>
+<td class="gt_row gt_left" headers="style">Tray</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Vegetable Flavour Instant Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Cup Noodles Sesame Chicken Flavor Ramen Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Bariuma Goboten Udon</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Pho Noodle Soup Simulated Beef Flavour</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Hot Heads Barbeque Pepper Noodles</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">India</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">18 Prohibited</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Mushroom Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Vietnam</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Sweet Potato Instant Noodle Sour-Hot Flavor</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Vegan Pad Thai Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Artificial Abalone Crab Flavor Instant Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Ramen Japanese Style Quick-Cooking Alimentary Paste With Beef Artificially Flavored Soup Base</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Garlic Pepper Reduced Sodium Ramen</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Authentic Street Food Black Bean</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">UK</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Honey &amp; Cheese Big Bowl</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Spicy Tomato Salsa Ramen</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Mushroom Rice Noodle Soup Bowl</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Wei Wei A Instant Noodles Chicken Flavor</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Broad Noodle Pickled Vegetable Artificial Beef Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Kimchee Flavour Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Beef Flavour Instant Noodles</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Japanese Ramen Noodle</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Kimchee Noodle Soup</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Hearty Noodles Thai Flavour</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Single Noble Black Bone Chicken Sweet Potato Thread</td>
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Hot &amp; Sour Casserole Stewed Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Tiny Noodle With Oyster Flavor</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Fu Chang Chinese Noodle Company Pork Seafood</td>
+<td class="gt_row gt_left" headers="style">Tray</td>
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Onion Flaver Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Green Tea Chlorella</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variety">Hot &amp; Sour Rice Noodle</td>
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variety">Jaopai Series: Vegetarian Instant Noodles</td>
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="stars">0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 2
-  style     n
-  &lt;chr&gt; &lt;int&gt;
-1 Pack     14
-2 Bowl      9
-3 Cup       7
-4 Tray      2
-5 Box       1</code></pre>
+<div class="cell-output-display">
+<div id="ukxqooxnme" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ukxqooxnme table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ukxqooxnme thead, #ukxqooxnme tbody, #ukxqooxnme tfoot, #ukxqooxnme tr, #ukxqooxnme td, #ukxqooxnme th {
+  border-style: none;
+}
+
+#ukxqooxnme p {
+  margin: 0;
+  padding: 0;
+}
+
+#ukxqooxnme .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ukxqooxnme .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ukxqooxnme .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ukxqooxnme .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ukxqooxnme .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ukxqooxnme .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ukxqooxnme .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ukxqooxnme .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ukxqooxnme .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ukxqooxnme .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ukxqooxnme .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ukxqooxnme .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ukxqooxnme .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ukxqooxnme .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ukxqooxnme .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ukxqooxnme .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ukxqooxnme .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ukxqooxnme .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ukxqooxnme .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ukxqooxnme .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ukxqooxnme .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ukxqooxnme .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ukxqooxnme .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ukxqooxnme .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ukxqooxnme .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ukxqooxnme .gt_left {
+  text-align: left;
+}
+
+#ukxqooxnme .gt_center {
+  text-align: center;
+}
+
+#ukxqooxnme .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ukxqooxnme .gt_font_normal {
+  font-weight: normal;
+}
+
+#ukxqooxnme .gt_font_bold {
+  font-weight: bold;
+}
+
+#ukxqooxnme .gt_font_italic {
+  font-style: italic;
+}
+
+#ukxqooxnme .gt_super {
+  font-size: 65%;
+}
+
+#ukxqooxnme .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ukxqooxnme .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ukxqooxnme .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ukxqooxnme .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ukxqooxnme .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ukxqooxnme .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ukxqooxnme .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ukxqooxnme .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ukxqooxnme div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="style" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">style</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">n</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="style">Pack</td>
+<td class="gt_row gt_right" headers="n">14</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="style">Bowl</td>
+<td class="gt_row gt_right" headers="n">9</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="style">Cup</td>
+<td class="gt_row gt_right" headers="n">7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="style">Tray</td>
+<td class="gt_row gt_right" headers="n">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="style">Box</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 2
-  brand             n
-  &lt;chr&gt;         &lt;int&gt;
-1 Nona Lim          8
-2 Hakubaku          2
-3 Mi E-Zee          1
-4 Nanoblock         1
-5 Ottogi            1
-6 Samyang Foods     1</code></pre>
+<div class="cell-output-display">
+<div id="qgvsonifrk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qgvsonifrk table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#qgvsonifrk thead, #qgvsonifrk tbody, #qgvsonifrk tfoot, #qgvsonifrk tr, #qgvsonifrk td, #qgvsonifrk th {
+  border-style: none;
+}
+
+#qgvsonifrk p {
+  margin: 0;
+  padding: 0;
+}
+
+#qgvsonifrk .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#qgvsonifrk .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#qgvsonifrk .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#qgvsonifrk .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#qgvsonifrk .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#qgvsonifrk .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#qgvsonifrk .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#qgvsonifrk .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#qgvsonifrk .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#qgvsonifrk .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#qgvsonifrk .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#qgvsonifrk .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#qgvsonifrk .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#qgvsonifrk .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#qgvsonifrk .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qgvsonifrk .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#qgvsonifrk .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#qgvsonifrk .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#qgvsonifrk .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qgvsonifrk .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#qgvsonifrk .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qgvsonifrk .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#qgvsonifrk .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qgvsonifrk .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qgvsonifrk .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qgvsonifrk .gt_left {
+  text-align: left;
+}
+
+#qgvsonifrk .gt_center {
+  text-align: center;
+}
+
+#qgvsonifrk .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#qgvsonifrk .gt_font_normal {
+  font-weight: normal;
+}
+
+#qgvsonifrk .gt_font_bold {
+  font-weight: bold;
+}
+
+#qgvsonifrk .gt_font_italic {
+  font-style: italic;
+}
+
+#qgvsonifrk .gt_super {
+  font-size: 65%;
+}
+
+#qgvsonifrk .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#qgvsonifrk .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#qgvsonifrk .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#qgvsonifrk .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#qgvsonifrk .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#qgvsonifrk .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#qgvsonifrk .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#qgvsonifrk .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#qgvsonifrk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="brand" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">brand</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">n</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Nona Lim</td>
+<td class="gt_row gt_right" headers="n">8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Hakubaku</td>
+<td class="gt_row gt_right" headers="n">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Mi E-Zee</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Nanoblock</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="brand">Ottogi</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="brand">Samyang Foods</td>
+<td class="gt_row gt_right" headers="n">1</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </section><section id="data-cleaning" class="level2"><h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 3166    6</code></pre>
+<div class="cell-output-display">
+<div id="chuynclrqd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#chuynclrqd table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#chuynclrqd thead, #chuynclrqd tbody, #chuynclrqd tfoot, #chuynclrqd tr, #chuynclrqd td, #chuynclrqd th {
+  border-style: none;
+}
+
+#chuynclrqd p {
+  margin: 0;
+  padding: 0;
+}
+
+#chuynclrqd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#chuynclrqd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#chuynclrqd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#chuynclrqd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#chuynclrqd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#chuynclrqd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#chuynclrqd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#chuynclrqd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#chuynclrqd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#chuynclrqd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#chuynclrqd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#chuynclrqd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#chuynclrqd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#chuynclrqd .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#chuynclrqd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#chuynclrqd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#chuynclrqd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#chuynclrqd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#chuynclrqd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#chuynclrqd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#chuynclrqd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#chuynclrqd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#chuynclrqd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#chuynclrqd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#chuynclrqd .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#chuynclrqd .gt_left {
+  text-align: left;
+}
+
+#chuynclrqd .gt_center {
+  text-align: center;
+}
+
+#chuynclrqd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#chuynclrqd .gt_font_normal {
+  font-weight: normal;
+}
+
+#chuynclrqd .gt_font_bold {
+  font-weight: bold;
+}
+
+#chuynclrqd .gt_font_italic {
+  font-style: italic;
+}
+
+#chuynclrqd .gt_super {
+  font-size: 65%;
+}
+
+#chuynclrqd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#chuynclrqd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#chuynclrqd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#chuynclrqd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#chuynclrqd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#chuynclrqd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#chuynclrqd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#chuynclrqd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#chuynclrqd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="rows" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">rows</th>
+<th id="columns" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">columns</th>
+</tr></thead>
+<tbody class="gt_table_body"><tr class="odd">
+<td class="gt_row gt_right" headers="rows">3166</td>
+<td class="gt_row gt_right" headers="columns">6</td>
+</tr></tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>review_number         brand       variety         style       country 
-            1             0             0             2             0 
-        stars 
-            0 </code></pre>
+<div class="cell-output-display">
+<div id="jidkoggmzp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jidkoggmzp table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#jidkoggmzp thead, #jidkoggmzp tbody, #jidkoggmzp tfoot, #jidkoggmzp tr, #jidkoggmzp td, #jidkoggmzp th {
+  border-style: none;
+}
+
+#jidkoggmzp p {
+  margin: 0;
+  padding: 0;
+}
+
+#jidkoggmzp .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#jidkoggmzp .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#jidkoggmzp .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#jidkoggmzp .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#jidkoggmzp .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#jidkoggmzp .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#jidkoggmzp .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#jidkoggmzp .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#jidkoggmzp .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#jidkoggmzp .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#jidkoggmzp .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#jidkoggmzp .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#jidkoggmzp .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#jidkoggmzp .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#jidkoggmzp .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jidkoggmzp .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#jidkoggmzp .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#jidkoggmzp .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#jidkoggmzp .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jidkoggmzp .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#jidkoggmzp .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jidkoggmzp .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#jidkoggmzp .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jidkoggmzp .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jidkoggmzp .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jidkoggmzp .gt_left {
+  text-align: left;
+}
+
+#jidkoggmzp .gt_center {
+  text-align: center;
+}
+
+#jidkoggmzp .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#jidkoggmzp .gt_font_normal {
+  font-weight: normal;
+}
+
+#jidkoggmzp .gt_font_bold {
+  font-weight: bold;
+}
+
+#jidkoggmzp .gt_font_italic {
+  font-style: italic;
+}
+
+#jidkoggmzp .gt_super {
+  font-size: 65%;
+}
+
+#jidkoggmzp .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#jidkoggmzp .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#jidkoggmzp .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#jidkoggmzp .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#jidkoggmzp .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#jidkoggmzp .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#jidkoggmzp .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#jidkoggmzp .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#jidkoggmzp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">variable</th>
+<th id="missing_values" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">missing_values</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">review_number</td>
+<td class="gt_row gt_right" headers="missing_values">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">brand</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">variety</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">style</td>
+<td class="gt_row gt_right" headers="missing_values">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">country</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">stars</td>
+<td class="gt_row gt_right" headers="missing_values">0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -628,44 +5732,690 @@ Note
 </section><section id="research-questions" class="level2"><h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
 <p><strong>1.How do instant noodle ratings vary across countries? Which countries have the highest average ratings, and how many products from each country have been reviewed?</strong></p>
 <p><strong>2.How do ratings differ across brands and packaging styles? Do certain brands or packaging types tend to receive higher ratings?</strong></p>
-<p><strong>3.Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?</strong></p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 44 × 3
-   country   average_rating total_reviews
-   &lt;chr&gt;              &lt;dbl&gt;         &lt;int&gt;
- 1 Cambodia            4.2              5
- 2 France              4.19             4
- 3 Malaysia            4.16           181
- 4 Indonesia           4.11           150
- 5 Singapore           4.10           134
- 6 Brazil              4.04            12
- 7 Sarawak             4                5
- 8 Myanmar             3.95            14
- 9 Japan               3.91           529
-10 Fiji                3.88             4
-# ℹ 34 more rows</code></pre>
+<div class="cell-output-display">
+<div id="fecbfimktm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fecbfimktm table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#fecbfimktm thead, #fecbfimktm tbody, #fecbfimktm tfoot, #fecbfimktm tr, #fecbfimktm td, #fecbfimktm th {
+  border-style: none;
+}
+
+#fecbfimktm p {
+  margin: 0;
+  padding: 0;
+}
+
+#fecbfimktm .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#fecbfimktm .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#fecbfimktm .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#fecbfimktm .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#fecbfimktm .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#fecbfimktm .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#fecbfimktm .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#fecbfimktm .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#fecbfimktm .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#fecbfimktm .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#fecbfimktm .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#fecbfimktm .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#fecbfimktm .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#fecbfimktm .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#fecbfimktm .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fecbfimktm .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#fecbfimktm .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#fecbfimktm .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#fecbfimktm .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fecbfimktm .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#fecbfimktm .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fecbfimktm .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#fecbfimktm .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fecbfimktm .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fecbfimktm .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fecbfimktm .gt_left {
+  text-align: left;
+}
+
+#fecbfimktm .gt_center {
+  text-align: center;
+}
+
+#fecbfimktm .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#fecbfimktm .gt_font_normal {
+  font-weight: normal;
+}
+
+#fecbfimktm .gt_font_bold {
+  font-weight: bold;
+}
+
+#fecbfimktm .gt_font_italic {
+  font-style: italic;
+}
+
+#fecbfimktm .gt_super {
+  font-size: 65%;
+}
+
+#fecbfimktm .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#fecbfimktm .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#fecbfimktm .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#fecbfimktm .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#fecbfimktm .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#fecbfimktm .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#fecbfimktm .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#fecbfimktm .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#fecbfimktm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="country" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">country</th>
+<th id="average_rating" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">average_rating</th>
+<th id="total_reviews" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">total_reviews</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Cambodia</td>
+<td class="gt_row gt_right" headers="average_rating">4.200000</td>
+<td class="gt_row gt_right" headers="total_reviews">5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">France</td>
+<td class="gt_row gt_right" headers="average_rating">4.187500</td>
+<td class="gt_row gt_right" headers="total_reviews">4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Malaysia</td>
+<td class="gt_row gt_right" headers="average_rating">4.162431</td>
+<td class="gt_row gt_right" headers="total_reviews">181</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Indonesia</td>
+<td class="gt_row gt_right" headers="average_rating">4.110000</td>
+<td class="gt_row gt_right" headers="total_reviews">150</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Singapore</td>
+<td class="gt_row gt_right" headers="average_rating">4.095149</td>
+<td class="gt_row gt_right" headers="total_reviews">134</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Brazil</td>
+<td class="gt_row gt_right" headers="average_rating">4.041667</td>
+<td class="gt_row gt_right" headers="total_reviews">12</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Sarawak</td>
+<td class="gt_row gt_right" headers="average_rating">4.000000</td>
+<td class="gt_row gt_right" headers="total_reviews">5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Myanmar</td>
+<td class="gt_row gt_right" headers="average_rating">3.946429</td>
+<td class="gt_row gt_right" headers="total_reviews">14</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Japan</td>
+<td class="gt_row gt_right" headers="average_rating">3.913752</td>
+<td class="gt_row gt_right" headers="total_reviews">529</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Fiji</td>
+<td class="gt_row gt_right" headers="average_rating">3.875000</td>
+<td class="gt_row gt_right" headers="total_reviews">4</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">South Korea</td>
+<td class="gt_row gt_right" headers="average_rating">3.814648</td>
+<td class="gt_row gt_right" headers="total_reviews">355</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Hong Kong</td>
+<td class="gt_row gt_right" headers="average_rating">3.809677</td>
+<td class="gt_row gt_right" headers="total_reviews">155</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Taiwan</td>
+<td class="gt_row gt_right" headers="average_rating">3.789242</td>
+<td class="gt_row gt_right" headers="total_reviews">330</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Mexico</td>
+<td class="gt_row gt_right" headers="average_rating">3.687500</td>
+<td class="gt_row gt_right" headers="total_reviews">28</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Hungary</td>
+<td class="gt_row gt_right" headers="average_rating">3.611111</td>
+<td class="gt_row gt_right" headers="total_reviews">9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Bangladesh</td>
+<td class="gt_row gt_right" headers="average_rating">3.590909</td>
+<td class="gt_row gt_right" headers="total_reviews">11</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Dubai</td>
+<td class="gt_row gt_right" headers="average_rating">3.583333</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Finland</td>
+<td class="gt_row gt_right" headers="average_rating">3.583333</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Ukraine</td>
+<td class="gt_row gt_right" headers="average_rating">3.583333</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Germany</td>
+<td class="gt_row gt_right" headers="average_rating">3.580357</td>
+<td class="gt_row gt_right" headers="total_reviews">28</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Holland</td>
+<td class="gt_row gt_right" headers="average_rating">3.562500</td>
+<td class="gt_row gt_right" headers="total_reviews">4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Nepal</td>
+<td class="gt_row gt_right" headers="average_rating">3.517857</td>
+<td class="gt_row gt_right" headers="total_reviews">14</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">United States</td>
+<td class="gt_row gt_right" headers="average_rating">3.506350</td>
+<td class="gt_row gt_right" headers="total_reviews">374</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Estonia</td>
+<td class="gt_row gt_right" headers="average_rating">3.500000</td>
+<td class="gt_row gt_right" headers="total_reviews">2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Ghana</td>
+<td class="gt_row gt_right" headers="average_rating">3.500000</td>
+<td class="gt_row gt_right" headers="total_reviews">2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Phlippines</td>
+<td class="gt_row gt_right" headers="average_rating">3.500000</td>
+<td class="gt_row gt_right" headers="total_reviews">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">China</td>
+<td class="gt_row gt_right" headers="average_rating">3.467633</td>
+<td class="gt_row gt_right" headers="total_reviews">207</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Thailand</td>
+<td class="gt_row gt_right" headers="average_rating">3.410976</td>
+<td class="gt_row gt_right" headers="total_reviews">205</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">India</td>
+<td class="gt_row gt_right" headers="average_rating">3.371951</td>
+<td class="gt_row gt_right" headers="total_reviews">41</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Philippines</td>
+<td class="gt_row gt_right" headers="average_rating">3.357143</td>
+<td class="gt_row gt_right" headers="total_reviews">49</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Italy</td>
+<td class="gt_row gt_right" headers="average_rating">3.333333</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Colombia</td>
+<td class="gt_row gt_right" headers="average_rating">3.291667</td>
+<td class="gt_row gt_right" headers="total_reviews">6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Australia</td>
+<td class="gt_row gt_right" headers="average_rating">3.260000</td>
+<td class="gt_row gt_right" headers="total_reviews">25</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Russia</td>
+<td class="gt_row gt_right" headers="average_rating">3.250000</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Sweden</td>
+<td class="gt_row gt_right" headers="average_rating">3.250000</td>
+<td class="gt_row gt_right" headers="total_reviews">3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">USA</td>
+<td class="gt_row gt_right" headers="average_rating">3.250000</td>
+<td class="gt_row gt_right" headers="total_reviews">1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Vietnam</td>
+<td class="gt_row gt_right" headers="average_rating">3.170089</td>
+<td class="gt_row gt_right" headers="total_reviews">112</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Poland</td>
+<td class="gt_row gt_right" headers="average_rating">3.083333</td>
+<td class="gt_row gt_right" headers="total_reviews">6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">New Zealand</td>
+<td class="gt_row gt_right" headers="average_rating">3.000000</td>
+<td class="gt_row gt_right" headers="total_reviews">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">UK</td>
+<td class="gt_row gt_right" headers="average_rating">2.989130</td>
+<td class="gt_row gt_right" headers="total_reviews">69</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Pakistan</td>
+<td class="gt_row gt_right" headers="average_rating">2.916667</td>
+<td class="gt_row gt_right" headers="total_reviews">9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Netherlands</td>
+<td class="gt_row gt_right" headers="average_rating">2.500000</td>
+<td class="gt_row gt_right" headers="total_reviews">16</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="country">Nigeria</td>
+<td class="gt_row gt_right" headers="average_rating">2.375000</td>
+<td class="gt_row gt_right" headers="total_reviews">2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="country">Canada</td>
+<td class="gt_row gt_right" headers="average_rating">2.255208</td>
+<td class="gt_row gt_right" headers="total_reviews">48</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </section><section id="rating-distribution-by-country" class="level1"><h1>Rating Distribution by Country</h1>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="1440"></p>
-</figure>
-</div>
-</div>
-</div>
-</section><section id="rating-distribution_reviers" class="level1"><h1>Rating Distribution_Reviers</h1>
-<p>How are instant noodle ratings distributed across all reviews?</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -677,7 +6427,33 @@ Note
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="1440"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="1440"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="rating-distribution_reviers" class="level1"><h1>Rating Distribution_Reviers</h1>
+<p>How are instant noodle ratings distributed across all reviews?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -687,17 +6463,7 @@ Note
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</section><section id="research-question-3" class="level2"><h2 class="anchored" data-anchor-id="research-question-3">Research Question 3</h2>
-<p>Do spicy instant noodles tend to receive higher ratings than non-spicy varieties? Does this pattern vary across countries?</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
