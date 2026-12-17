@@ -10,9 +10,10 @@
 project:
   type: book
   output-dir: docs
-  # resources:  # in case something was not included in rendered site automatically
-  #   - "data/*"
-  #   - "images/*"
+  resources:
+    - "presentation/presentation.mp4"
+    - "presentation/presentation.pdf"
+    - "presentation/presentation.pptx"
 
 
 
@@ -92,9 +93,9 @@ format:
     code-line-numbers: true
     code-block-bg: true
     code-block-border-left: "#1482FA"
-    code-tools: true
+    code-tools: false
     page-layout: full
-    code-fold: true
+    code-fold: false
     number-sections: false
     toc-expand: true
     # grid:
@@ -109,9 +110,10 @@ format:
 
 
 execute:
-  echo: true
+  echo: false
   warning: false
   error: false
+  message: false
   cache: false
 #   freeze: auto # remove when using GitHub action to execute code
 
