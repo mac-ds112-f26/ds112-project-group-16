@@ -3,14 +3,14 @@ title: "Which Countries Make the Best Instant Noodles?"
 author: "Ivy Lin & Angel Yan"
 format:
   html:
-    code-fold: true
-    code-summary: "Show the code"
-    code-tools: true
+    code-fold: false
+    code-tools: false
 
 execute:
-  echo: true
+  echo: false
   warning: false
   message: false
+  error: false
 ---
 
 ## Introduction
@@ -34,21 +34,18 @@ Our dataset comes from **The Ramen Rater**, a website that reviews instant noodl
 The original dataset contains 3,180 reviews and six variables: review number, brand, variety, packaging style, country, and star rating. We first loaded the data and checked its structure before starting the analysis.
 
 ```{r}
-library(tidyverse)
-
-ramen <- read_csv("data/raw/ramen_ratings.csv")
-
-```
-
-```{r}
+#| include: false
 library(tidyverse)
 library(ggplot2)
 library(DataExplorer)
 library(janitor)
 library(gtsummary)
+library(gt)
+library(visdat)
+library(maps)
+library(mosaic)
 
 ramen <- read_csv("data/raw/ramen_ratings.csv")
-glimpse(ramen)
 ```
 
 ## Getting to Know the Data
@@ -56,15 +53,24 @@ glimpse(ramen)
 We started by looking at the variables and the summary statistics. This helped us understand the structure of the dataset and the range of ratings before making comparisons.
 
 ```{r}
-glimpse(ramen)
+tibble(
+  Statistic = c("Mean", "Median", "First Quartile", "Third Quartile", "Minimum", "Maximum"),
+  Rating = c(
+    mean(ramen$stars, na.rm = TRUE),
+    median(ramen$stars, na.rm = TRUE),
+    quantile(ramen$stars, 0.25, na.rm = TRUE),
+    quantile(ramen$stars, 0.75, na.rm = TRUE),
+    min(ramen$stars, na.rm = TRUE),
+    max(ramen$stars, na.rm = TRUE)
+  )
+) |>
+  gt() |>
+  fmt_number(columns = Rating, decimals = 2)
 ```
 
 ```{r}
-summary(ramen)
-```
-
-```{r}
-introduce(ramen) # rows and column
+introduce(ramen) |>
+  gt()
 ```
 
 The mean rating is 3.688, while the median is 3.75. The middle 50% of ratings fall between 3.25 and 4.50. This suggests that ratings are generally concentrated toward the higher end of the scale.
@@ -74,9 +80,20 @@ The mean rating is 3.688, while the median is 3.75. The middle 50% of ratings fa
 Before comparing ratings, we checked which records had missing values. We also wanted to know whether the zero-star ratings were actual reviews or missing data. These two cases need to be treated differently.
 
 ```{r}
-# Check missing values
-colSums(is.na(ramen))
+tibble(
+  Variable = names(ramen),
+  Missing_Values = colSums(is.na(ramen))
+) |>
+  gt() |>
+  cols_label(
+    Variable = "Variable",
+    Missing_Values = "Missing Values"
+  )
+```
 
+```{r}
+#| include: false
+# Row-level checks used during data cleaning
 ramen |>
   filter(is.na(stars))
 
@@ -87,8 +104,6 @@ problems(ramen)
 ```
 
 ```{r}
-library(visdat)
-
 vis_dat(ramen)
 ```
 
@@ -107,12 +122,14 @@ Before comparing ratings, we checked the missing star ratings and investigated t
 We looked more closely at the zero-star reviews and the records with missing star ratings. This helped us decide which observations could be included in the rating analysis.
 
 ```{r}
+#| include: false
 ramen |>
   filter(stars == 0) |>
   select(brand, variety, style, country, stars)
 ```
 
 ```{r}
+#| include: false
 ramen |>
   filter(is.na(stars)) |>
   select(brand, variety, style, country, stars)
@@ -121,10 +138,12 @@ ramen |>
 ```{r}
 ramen |>
   filter(stars == 0) |>
-  count(country, sort = TRUE)
+  count(country, sort = TRUE) |>
+  gt()
 ```
 
 ```{r}
+#| include: false
 ramen |>
   filter(stars == 0) |>
   select(variety, style, country, stars)
@@ -133,13 +152,15 @@ ramen |>
 ```{r}
 ramen |>
   filter(stars == 0) |>
-  count(style, sort = TRUE)
+  count(style, sort = TRUE) |>
+  gt()
 ```
 
 ```{r}
 ramen |>
   filter(is.na(stars)) |>
-  count(brand, sort = TRUE)
+  count(brand, sort = TRUE) |>
+  gt()
 ```
 
 ## Data Cleaning
@@ -150,11 +171,23 @@ We removed reviews with missing star ratings because they cannot be used to calc
 ramen_rated <- ramen |>
   filter(!is.na(stars))
 
-dim(ramen_rated)
+tibble(
+  Measure = "Reviews after removing missing star ratings",
+  Count = nrow(ramen_rated)
+) |>
+  gt()
 ```
 
 ```{r}
-colSums(is.na(ramen_rated))
+tibble(
+  Variable = names(ramen_rated),
+  Missing_Values = colSums(is.na(ramen_rated))
+) |>
+  gt() |>
+  cols_label(
+    Variable = "Variable",
+    Missing_Values = "Missing Values"
+  )
 ```
 
 ::: {.callout-note}
@@ -198,7 +231,21 @@ country_summary <- ramen_rated |>
   ) |>
   arrange(desc(average_rating))
 
-country_summary
+country_summary |>
+  gt() |>
+  cols_label(
+    country = "Country",
+    average_rating = "Average Rating",
+    total_reviews = "Number of Reviews"
+  ) |>
+  fmt_number(
+    columns = average_rating,
+    decimals = 2
+  ) |>
+  fmt_number(
+    columns = total_reviews,
+    decimals = 0
+  )
 ```
 
 ### Ratings Around the World
@@ -206,9 +253,6 @@ country_summary
 The map gives us a geographic overview of average instant noodle ratings. It includes countries and regions with at least 10 rated reviews. Gray areas do not have a mapped rating in this analysis.
 
 ```{r}
-library(maps)
-library(mosaic)
-
 # country boundaries
 world_map <- map_data("world")
 
@@ -422,15 +466,12 @@ ggplot(brand_summary,
 We then focused on Malaysia, Indonesia, Singapore, and Japan. These countries were selected based on the patterns we saw in the country comparison. We looked at the most-reviewed brands in each country and compared their share of reviews.
 
 ```{r}
-# delete reviews with missing star ratings
-ramen_rated <- ramen |>
-  filter(!is.na(stars))
-
 # the most reviewed brands in these four countries, since they are popular in previous analysis.
 ramen_rated |>
   filter(country %in% c("Malaysia", "Indonesia", "Singapore", "Japan")) |>
   count(country, brand) |>
-  arrange(country, desc(n))
+  arrange(country, desc(n)) |>
+  gt()
 ```
 
 ```{r}
@@ -441,7 +482,8 @@ ramen_rated |>
   group_by(country) |>
   mutate(percent = round(n / sum(n) * 100, 1)) |>
   arrange(country, desc(n)) |>
-  filter(row_number() <= 5)
+  filter(row_number() <= 5) |>
+  gt()
 ```
 
 ```{r}
@@ -496,7 +538,8 @@ Pack is the most common packaging style, followed by Bowl and Cup. The styles ar
 # janitor
 ramen |>
   tabyl(style) |>
-  adorn_pct_formatting()
+  adorn_pct_formatting() |>
+  gt()
 ```
 
 ### How Do Ratings Differ Across Packaging Styles?
@@ -528,7 +571,8 @@ ramen_style |>
   tbl_summary(
     by = style,
     include = stars
-  )
+  ) |>
+  as_gt()
 ```
 
 ### Which Packaging Styles Have the Most High Ratings?
@@ -557,14 +601,7 @@ Pack has the highest percentage of products rated 4 stars or above at 45.21%. Bo
 
 The percentages for Pack, Bowl, and Tray are quite close. However, the number of reviews for each style is different. Packaging style may be related to ratings, but it may not be the main factor.
 
-```{r}
-#gtsummary
-ramen_style |>
-  tbl_summary(
-    by = style,
-    include = stars
-  )
-```
+
 
 ### Do Packaging Styles Receive Similar Ratings Across Countries?
 
@@ -598,22 +635,31 @@ To look more closely at the patterns, we compared Malaysia and Japan, MyKuali an
 #compare Malaysia and Japan
 country_plot_data |>
   filter(country %in% c("Malaysia", "Japan")) |>
-  arrange(desc(average_rating))
+  arrange(desc(average_rating)) |>
+  gt()
 
 #compare brand of MyKuali and Nissin
 brand_country |>
   filter(
     (country == "Malaysia" & brand == "MyKuali") |
     (country == "Japan" & brand == "Nissin")
-  )
+  ) |>
+  gt()
 
 # compare pack and cup
 high_ratings |>
-  filter(style %in% c("Pack", "Cup"))
+  filter(style %in% c("Pack", "Cup")) |>
+  gt()
 ```
 
 ## Presentation Video
-{{< video presentation/presentation.mp4 >}}
+
+<video controls preload="metadata" width="100%">
+  <source src="presentation/presentation.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+[Open the presentation video](presentation/presentation.mp4)
 
 ## Presentation Slides
 
