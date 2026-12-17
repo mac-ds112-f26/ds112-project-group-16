@@ -58,22 +58,19 @@ book:
     #     href: "https://link-to-tool"
 
   chapters:
-    - index.qmd
-
+    - href: index.qmd
+      text: "Report"
     - part: "EDA"
       chapters:
-        - eda/eda-member1.qmd
-        - eda/eda-member2.qmd
-        - eda/eda-member3.qmd
+        - href: eda/eda-member1.qmd
+          text: "Na L."
+        - href: eda/eda-member2.qmd
+          text: "Angel Y."
 
   appendices:
-  - appx/proposal.qmd
-  - appx/case-study.qmd
-  - wa/wa-member1.qmd
-  - wa/wa-member2.qmd
-  - wa/wa-member3.qmd
-
-
+    - appx/proposal.qmd
+    - appx/case-study.qmd
+    
 
 format:
   html:
